@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Words Stages - The Meme Coin that takes you through the stages of crypto emotions. Join the community now."/>
+  <meta name="author" content="Words Stages"/>
+  <title>Words Stages - The Meme Coin</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <img src="https://i.imgur.com/9fxzS1L.png" alt="Words Stages Logo"/>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1 class="title">WORDS STAGES</h1>
+      <p class="subtitle">
+        The meme coin that takes you through all the
+        <span class="highlight">stages of crypto emotions</span>
+      </p>
+
+      <div class="buttons">
+        <a href="https://x.com/Turci999Umberto?t=2VeU4ZmQRA-a0S65IDU2Iw&s=35" target="_blank" class="btn btn-twitter">
+          <i class="fab fa-twitter"></i> Join us on Twitter
+        </a>
+
+        <a href="https://t.me/wordssatagepumpfun" target="_blank" class="btn btn-telegram">
+          <i class="fab fa-telegram"></i> Join Telegram
+        </a>
+      </div>
+
+      <div class="contract-button-container">
+        <button class="btn btn-contract" id="contractBtn">
+          <i class="fas fa-file-contract"></i> Copy Contract Address
+        </button>
+      </div>
+
+      <div class="token-stats">
+        <div class="stat-card">
+          <div class="stat-value">10,000+</div>
+          <div class="stat-label">Holders</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">$1.2M</div>
+          <div class="stat-label">Market Cap</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">100%</div>
+          <div class="stat-label">Community Driven</div>
+        </div>
+      </div>
+
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+          <h3 class="feature-title">Lightning Fast</h3>
+          <p class="feature-text">Built on the latest blockchain technology for instant transactions.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-lock"></i></div>
+          <h3 class="feature-title">Secure</h3>
+          <p class="feature-text">Fully audited smart contract with locked liquidity.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-users"></i></div>
+          <h3 class="feature-title">Community Focused</h3>
+          <p class="feature-text">Join our vibrant community of crypto enthusiasts and meme lovers.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2023 Words Stages. All rights reserved. The future of meme coins is here.</p>
+      <p>This website is for entertainment purposes only. Not financial advice.</p>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const contractBtn = document.getElementById('contractBtn');
+      const contractAddress = "0x1234567890abcdef1234567890abcdef12345678";
+
+      contractBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(contractAddress)
+          .then(() => {
+            const original = contractBtn.innerHTML;
+            contractBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+            contractBtn.classList.add('copied');
+
+            setTimeout(() => {
+              contractBtn.innerHTML = original;
+              contractBtn.classList.remove('copied');
+            }, 2000);
+          });
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.feature-card, .stat-card, .contract-button-container').forEach(el => {
+        el.style.opacity = 0;
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>
